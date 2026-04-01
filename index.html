@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reel Attention Span Syndrome Check</title>
+  <style>
+    :root {
+      --ink: #0b1026;
+      --paper: #f7f2e8;
+      --accent-1: #ff5c7a;
+      --accent-2: #20d9c5;
+      --accent-3: #ffb347;
+      --accent-4: #7d6bff;
+      --accent-5: #64c7ff;
+      --accent-6: #ff7ad9;
+      --shadow: rgba(12, 16, 40, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Alegreya", "Georgia", serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top left, #fff1d8 0%, #ffe9f3 30%, #e8f7ff 60%, #f8f6ff 100%);
+      min-height: 100vh;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 12px 0;
+      font-family: "Playfair Display", "Times New Roman", serif;
+      letter-spacing: 0.4px;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .hero,
+    .details {
+      position: relative;
+      overflow: hidden;
+      padding: 72px 7vw 80px;
+      min-height: 100vh;
+    }
+
+    .page.active.hero,
+    .page.active.details {
+      display: grid;
+      align-items: center;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: -20% -10% auto auto;
+      width: 560px;
+      height: 560px;
+      background: conic-gradient(from 120deg, var(--accent-1), var(--accent-6), var(--accent-3), var(--accent-2), var(--accent-4), var(--accent-1));
+      opacity: 0.18;
+      border-radius: 50%;
+      filter: blur(0.5px);
+      animation: float 18s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      inset: auto auto -25% -10%;
+      width: 520px;
+      height: 520px;
+      background: conic-gradient(from 20deg, var(--accent-5), var(--accent-3), var(--accent-2), var(--accent-1));
+      opacity: 0.2;
+      animation-delay: -6s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(18px, -14px, 0) rotate(12deg); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 36px 40px;
+      border-radius: 28px;
+      box-shadow: 0 28px 60px var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .details-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      background: linear-gradient(120deg, var(--accent-2), var(--accent-5));
+      color: #0b1b22;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 4vw, 3.6rem);
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      max-width: 680px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(120deg, var(--accent-1), var(--accent-4));
+      color: white;
+      box-shadow: 0 16px 30px rgba(125, 107, 255, 0.28);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--ink);
+      border: 1px solid rgba(11, 16, 38, 0.1);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 20px 36px rgba(12, 16, 40, 0.18);
+    }
+
+    .survey {
+      padding: 48px 6vw 72px;
+      background: radial-gradient(circle at top right, #ffeff5 0%, #fff4d6 35%, #e7fbff 70%, #f5f0ff 100%);
+    }
+
+    .survey-header {
+      display: grid;
+      gap: 24px;
+      background: linear-gradient(120deg, rgba(255, 92, 122, 0.2), rgba(32, 217, 197, 0.18), rgba(255, 179, 71, 0.22));
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 18px 36px var(--shadow);
+    }
+
+    .survey-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 28px;
+      margin-top: 36px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 45px var(--shadow);
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 18px 0 8px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .field input,
+    .field select {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(11, 16, 38, 0.12);
+      font-family: "Alegreya", "Georgia", serif;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .form-note {
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .objectives ul {
+      padding-left: 20px;
+    }
+
+    .objective-item {
+      margin-bottom: 8px;
+    }
+
+    .likert {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .likert label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(11, 16, 38, 0.12);
+      text-align: center;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .likert input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .likert span {
+      display: block;
+      width: 100%;
+      pointer-events: none;
+    }
+
+    .likert input:checked + span {
+      background: linear-gradient(120deg, #2a1f4f, #111a33);
+      color: #ffffff;
+      font-weight: 700;
+      transform: translateY(-2px);
+    }
+
+    .likert span {
+      padding: 6px 0;
+      border-radius: 10px;
+      background: rgba(11, 16, 38, 0.05);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .question {
+      border-bottom: 1px dashed rgba(11, 16, 38, 0.12);
+      padding: 16px 0;
+    }
+
+    .question:last-child {
+      border-bottom: none;
+    }
+
+    .question-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      margin-top: 18px;
+      font-size: 1.2rem;
+      color: #1a1f39;
+    }
+
+    .side-panel {
+      position: sticky;
+      top: 24px;
+      height: fit-content;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 42px var(--shadow);
+    }
+
+    .result-page {
+      padding: 56px 7vw 80px;
+      background: radial-gradient(circle at top left, #fff5e0 0%, #eef9ff 50%, #f7f0ff 100%);
+      min-height: 100vh;
+    }
+
+    .result-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .meter {
+      width: 100%;
+      height: 12px;
+      background: rgba(11, 16, 38, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: linear-gradient(120deg, var(--accent-2), var(--accent-4), var(--accent-1));
+      width: 0;
+      transition: width 0.6s ease;
+    }
+
+    .section-score {
+      display: grid;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .section-score span {
+      font-weight: 600;
+    }
+
+    .score-pill {
+      background: linear-gradient(120deg, var(--accent-3), var(--accent-1));
+      color: #2b0b0b;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .submit-wrap {
+      margin-top: 24px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .result-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-actions button {
+      width: 100%;
+    }
+
+    .status-text {
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    .warning {
+      color: #7a1d1d;
+      font-weight: 600;
+    }
+
+    .fade-in {
+      animation: fade 0.6s ease forwards;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 960px) {
+      .details-shell,
+      .result-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .survey-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .side-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero,
+      .details,
+      .survey,
+      .result-page {
+        padding: 42px 6vw 56px;
+      }
+
+      .hero-content,
+      .card,
+      .side-panel {
+        padding: 20px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 6vw, 2.6rem);
+      }
+
+      .likert {
+        grid-template-columns: repeat(5, minmax(42px, 1fr));
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero-actions,
+      .submit-wrap {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+
+      .print-area,
+      .print-area * {
+        visibility: visible;
+      }
+
+      .print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none;
+      }
+
+      .result-actions,
+      .submit-wrap,
+      .hero-actions {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="page hero active" id="page-landing">
+    <div class="hero-content fade-in">
+      <div class="hero-chip">Reel Attention Span Syndrome Check</div>
+      <h1>Do you want to check your reel attention span syndrome?</h1>
+      <p>
+        This self-check helps explore how short-form videos may influence attention, patience, and concentration.
+        It is a research questionnaire for college students.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="startYes" type="button">Yes, begin</button>
+        <button class="btn btn-secondary" id="startNo" type="button">Not now</button>
+      </div>
+      <p id="noMessage" style="display:none; margin-top: 18px;">No worries. Come back whenever you are ready.</p>
+    </div>
+  </section>
+
+  <section class="page details" id="page-details">
+    <div class="details-shell">
+      <div class="card">
+        <h2>Aim</h2>
+        <p>The aim of the present study is to examine the relationship between short-form video consumption and attention span among college students.</p>
+        <div class="objectives">
+          <h2>Objectives</h2>
+          <ul>
+            <li class="objective-item">To assess the frequency and duration of short-form video consumption among college students.</li>
+            <li class="objective-item">To measure the attention span levels of students using a structured questionnaire.</li>
+            <li class="objective-item">To examine whether excessive short-form content consumption is associated with reduced concentration ability.</li>
+            <li class="objective-item">To compare attention span levels between high and low short-form content users.</li>
+            <li class="objective-item">To explore whether short-form content consumption affects patience during academic tasks.</li>
+          </ul>
+        </div>
+      </div>
+
+      <form class="card" id="detailsForm">
+        <h2>Participant Details</h2>
+        <p class="form-note">Fill your details to continue to the questionnaire.</p>
+        <div class="input-grid">
+          <div class="field">
+            <label for="participantName">Full Name</label>
+            <input id="participantName" name="participantName" type="text" required />
+          </div>
+          <div class="field">
+            <label for="participantAge">Age</label>
+            <input id="participantAge" name="participantAge" type="number" min="16" max="60" required />
+          </div>
+          <div class="field">
+            <label for="participantBranch">Branch</label>
+            <input id="participantBranch" name="participantBranch" type="text" required />
+          </div>
+        </div>
+        <div class="submit-wrap">
+          <button class="btn btn-primary" id="detailsNext" type="submit" disabled>Continue to questions</button>
+        </div>
+        <p class="form-note">Your progress is saved locally so you can return if you navigate back.</p>
+        <button class="btn btn-secondary" id="clearDraft" type="button">Clear saved draft</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="page survey" id="page-questions">
+    <div class="survey-header card">
+      <div>
+        <h2>Questionnaire</h2>
+        <p>Likert Scale: 1 = Strongly Disagree, 2 = Disagree, 3 = Neutral, 4 = Agree, 5 = Strongly Agree.</p>
+      </div>
+      <div>
+        <p>Answer all 60 questions to activate the submit button.</p>
+      </div>
+    </div>
+
+    <div class="survey-grid">
+      <form class="card" id="surveyForm">
+        <div id="questionContainer"></div>
+        <div class="submit-wrap">
+          <button class="btn btn-primary" id="submitAnswers" type="submit" disabled title="Answer all questions to enable submit.">Submit answers</button>
+        </div>
+        <p class="warning" id="missingWarning" style="display:none;">Please attempt all 60 questions before submitting.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="page result-page print-area" id="page-result">
+    <div class="result-layout">
+      <div class="card">
+        <div class="score-pill">Your Result</div>
+        <h2>Attention Span Outcome</h2>
+        <p>Review your total score and interpretation below. You can download or retake the questionnaire.</p>
+        <div id="resultDetails"></div>
+        <div class="dashboard-grid" id="resultDashboard"></div>
+        <div class="card" id="resultGuidance"></div>
+        <div class="result-actions">
+          <button class="btn btn-secondary" id="downloadPdf" type="button" disabled>Download PDF</button>
+        </div>
+        <div class="submit-wrap">
+          <button class="btn btn-primary" id="retakeTest" type="button">Retake test</button>
+        </div>
+      </div>
+      <aside class="side-panel" id="resultPanel">
+        <h3>Interpretation Guide</h3>
+        <p>60 – 120 → Low impact (Healthy attention control)</p>
+        <p>121 – 180 → Moderate impact</p>
+        <p>181 – 240 → High impact</p>
+        <p>241 – 300 → Very high impact (Possible attention difficulty tendency)</p>
+        <h3>Detailed Explanation</h3>
+        <p>Lower scores show healthier attention control and patience. Higher scores indicate stronger impacts of short-form content habits on focus, endurance, and self-control.</p>
+        <p>Reverse scoring is applied to positive attention items to keep interpretation consistent across all sections.</p>
+        <p><em>This scale does not diagnose any psychological disorder. It only assesses tendencies related to short-form content consumption and attention patterns.</em></p>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    const questions = [
+      { section: "SECTION A: Short-Form Video Consumption", text: "I watch short-form videos (Reels/Shorts) daily." },
+      { section: "SECTION A: Short-Form Video Consumption", text: "I spend more than 1 hour daily watching short-form videos." },
+      { section: "SECTION A: Short-Form Video Consumption", text: "I open short-form video apps without thinking." },
+      { section: "SECTION A: Short-Form Video Consumption", text: "I check short-form videos immediately after waking up." },
+      { section: "SECTION A: Short-Form Video Consumption", text: "I watch short-form videos before sleeping." },
+      { section: "SECTION A: Short-Form Video Consumption", text: "I lose track of time while watching short-form videos." },
+      { section: "SECTION A: Short-Form Video Consumption", text: "I feel bored without short-form video content." },
+      { section: "SECTION A: Short-Form Video Consumption", text: "I prefer short videos over long videos." },
+      { section: "SECTION A: Short-Form Video Consumption", text: "I scroll short-form videos during study breaks." },
+      { section: "SECTION A: Short-Form Video Consumption", text: "I find it difficult to stop watching once I start." },
+      { section: "SECTION A: Short-Form Video Consumption", text: "I feel an urge to check new videos frequently." },
+      { section: "SECTION A: Short-Form Video Consumption", text: "I watch short videos even when I have important work." },
+      { section: "SECTION A: Short-Form Video Consumption", text: "I watch short-form content during meals." },
+      { section: "SECTION A: Short-Form Video Consumption", text: "I watch short videos while doing another task." },
+      { section: "SECTION A: Short-Form Video Consumption", text: "I feel restless if I cannot access short videos." },
+      { section: "SECTION B: Attention & Concentration", text: "I can focus on a task for more than 30 minutes without distraction." },
+      { section: "SECTION B: Attention & Concentration", text: "I get distracted easily while studying." },
+      { section: "SECTION B: Attention & Concentration", text: "I find it difficult to read long academic texts." },
+      { section: "SECTION B: Attention & Concentration", text: "I lose interest quickly in lengthy lectures." },
+      { section: "SECTION B: Attention & Concentration", text: "I can complete assignments without checking my phone." },
+      { section: "SECTION B: Attention & Concentration", text: "My concentration decreases after using social media." },
+      { section: "SECTION B: Attention & Concentration", text: "I struggle to sit quietly for long periods." },
+      { section: "SECTION B: Attention & Concentration", text: "I prefer quick information rather than detailed explanations." },
+      { section: "SECTION B: Attention & Concentration", text: "I skip long videos and look for summaries." },
+      { section: "SECTION B: Attention & Concentration", text: "I feel impatient during long discussions." },
+      { section: "SECTION B: Attention & Concentration", text: "I can concentrate even in a noisy environment." },
+      { section: "SECTION B: Attention & Concentration", text: "I frequently switch between tasks." },
+      { section: "SECTION B: Attention & Concentration", text: "I find it hard to stay focused during exams." },
+      { section: "SECTION B: Attention & Concentration", text: "I get mentally tired quickly." },
+      { section: "SECTION B: Attention & Concentration", text: "I reread paragraphs because I lose focus." },
+      { section: "SECTION B: Attention & Concentration", text: "I feel uncomfortable during slow-paced activities." },
+      { section: "SECTION B: Attention & Concentration", text: "I interrupt tasks midway to check my phone." },
+      { section: "SECTION B: Attention & Concentration", text: "I can deeply focus when required." },
+      { section: "SECTION B: Attention & Concentration", text: "I prefer short notes over detailed books." },
+      { section: "SECTION B: Attention & Concentration", text: "I struggle to stay attentive in offline classes." },
+      { section: "SECTION C: Patience & Cognitive Endurance", text: "I feel irritated when information takes time to load." },
+      { section: "SECTION C: Patience & Cognitive Endurance", text: "I prefer instant results rather than long processes." },
+      { section: "SECTION C: Patience & Cognitive Endurance", text: "I avoid tasks that require long concentration." },
+      { section: "SECTION C: Patience & Cognitive Endurance", text: "I feel frustrated when I cannot understand something quickly." },
+      { section: "SECTION C: Patience & Cognitive Endurance", text: "I find it hard to wait patiently." },
+      { section: "SECTION C: Patience & Cognitive Endurance", text: "I enjoy solving complex problems that take time." },
+      { section: "SECTION C: Patience & Cognitive Endurance", text: "I quit tasks if they seem too long." },
+      { section: "SECTION C: Patience & Cognitive Endurance", text: "I prefer quick entertainment rather than thoughtful activities." },
+      { section: "SECTION C: Patience & Cognitive Endurance", text: "I get bored easily." },
+      { section: "SECTION C: Patience & Cognitive Endurance", text: "I can sit through a 2-hour lecture without distraction." },
+      { section: "SECTION C: Patience & Cognitive Endurance", text: "I rush through assignments to finish quickly." },
+      { section: "SECTION C: Patience & Cognitive Endurance", text: "I feel uneasy when I am not stimulated." },
+      { section: "SECTION C: Patience & Cognitive Endurance", text: "I can control the urge to check my phone." },
+      { section: "SECTION C: Patience & Cognitive Endurance", text: "I lose patience during slow internet browsing." },
+      { section: "SECTION C: Patience & Cognitive Endurance", text: "I prefer multitasking over single-task focus." },
+      { section: "SECTION D: Behavioral Dependence Indicators", text: "I feel anxious when I cannot access short-form videos." },
+      { section: "SECTION D: Behavioral Dependence Indicators", text: "I think about short videos even when studying." },
+      { section: "SECTION D: Behavioral Dependence Indicators", text: "I use short videos to escape academic stress." },
+      { section: "SECTION D: Behavioral Dependence Indicators", text: "I feel relaxed only after watching short-form content." },
+      { section: "SECTION D: Behavioral Dependence Indicators", text: "I feel guilty after spending too much time watching short videos." },
+      { section: "SECTION D: Behavioral Dependence Indicators", text: "I reduce sleep time to watch short videos." },
+      { section: "SECTION D: Behavioral Dependence Indicators", text: "I find myself automatically opening short video apps." },
+      { section: "SECTION D: Behavioral Dependence Indicators", text: "I struggle to reduce my screen time." },
+      { section: "SECTION D: Behavioral Dependence Indicators", text: "My academic performance has been affected by short-form content use." },
+      { section: "SECTION D: Behavioral Dependence Indicators", text: "I believe my attention span has reduced over time." }
+    ];
+
+    const reverseItems = new Set([16, 20, 26, 33, 41, 45, 48]);
+
+    const questionContainer = document.getElementById("questionContainer");
+    const form = document.getElementById("surveyForm");
+    const detailsForm = document.getElementById("detailsForm");
+    const detailsNext = document.getElementById("detailsNext");
+    const submitAnswers = document.getElementById("submitAnswers");
+    const resultDetails = document.getElementById("resultDetails");
+    const resultDashboard = document.getElementById("resultDashboard");
+    const resultGuidance = document.getElementById("resultGuidance");
+    const missingWarning = document.getElementById("missingWarning");
+    const downloadPdf = document.getElementById("downloadPdf");
+    const pageLanding = document.getElementById("page-landing");
+    const pageDetails = document.getElementById("page-details");
+    const pageQuestions = document.getElementById("page-questions");
+    const pageResult = document.getElementById("page-result");
+    const retakeTest = document.getElementById("retakeTest");
+    const startYes = document.getElementById("startYes");
+    const startNo = document.getElementById("startNo");
+    const noMessage = document.getElementById("noMessage");
+    const clearDraft = document.getElementById("clearDraft");
+
+    let lastSection = "";
+    let lastResult = null;
+    let participant = null;
+    const draftKey = "reel_attention_draft_v1";
+
+    const showPage = (page) => {
+      [pageLanding, pageDetails, pageQuestions, pageResult].forEach((section) => section.classList.remove("active"));
+      page.classList.add("active");
+      page.scrollIntoView({ behavior: "smooth" });
+    };
+
+    questions.forEach((question, index) => {
+      const number = index + 1;
+      if (question.section !== lastSection) {
+        const sectionTitle = document.createElement("h3");
+        sectionTitle.className = "section-title";
+        sectionTitle.textContent = question.section;
+        questionContainer.appendChild(sectionTitle);
+        lastSection = question.section;
+      }
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "question";
+
+      const title = document.createElement("div");
+      title.className = "question-title";
+      title.textContent = `${number}. ${question.text}`;
+      wrapper.appendChild(title);
+
+      const scale = document.createElement("div");
+      scale.className = "likert";
+
+      for (let value = 1; value <= 5; value += 1) {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        const span = document.createElement("span");
+
+        input.type = "radio";
+        input.name = `q${number}`;
+        input.value = value;
+        input.required = true;
+
+        span.textContent = value;
+        label.appendChild(input);
+        label.appendChild(span);
+        scale.appendChild(label);
+      }
+
+      wrapper.appendChild(scale);
+      questionContainer.appendChild(wrapper);
+    });
+
+    const updateDetailsState = () => {
+      detailsNext.disabled = !detailsForm.checkValidity();
+    };
+
+    const updateSubmitState = () => {
+      const answeredCount = questions.reduce((count, _, index) => {
+        return count + (form.querySelector(`input[name="q${index + 1}"]:checked`) ? 1 : 0);
+      }, 0);
+      submitAnswers.disabled = answeredCount !== questions.length;
+    };
+
+    detailsForm.addEventListener("input", updateDetailsState);
+    updateDetailsState();
+
+    detailsForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!detailsForm.checkValidity()) {
+        detailsForm.reportValidity();
+        return;
+      }
+
+      const formData = new FormData(detailsForm);
+      participant = {
+        name: formData.get("participantName"),
+        age: formData.get("participantAge"),
+        branch: formData.get("participantBranch")
+      };
+
+      showPage(pageQuestions);
+    });
+
+    questionContainer.addEventListener("change", updateSubmitState);
+    updateSubmitState();
+
+    const saveDraft = () => {
+      const details = new FormData(detailsForm);
+      const draft = {
+        participant: {
+          name: details.get("participantName") || "",
+          age: details.get("participantAge") || "",
+          branch: details.get("participantBranch") || ""
+        },
+        answers: questions.map((_, index) => {
+          const selected = form.querySelector(`input[name="q${index + 1}"]:checked`);
+          return selected ? Number(selected.value) : null;
+        })
+      };
+      localStorage.setItem(draftKey, JSON.stringify(draft));
+    };
+
+    const restoreDraft = () => {
+      const raw = localStorage.getItem(draftKey);
+      if (!raw) {
+        return;
+      }
+      const draft = JSON.parse(raw);
+      if (draft.participant) {
+        document.getElementById("participantName").value = draft.participant.name || "";
+        document.getElementById("participantAge").value = draft.participant.age || "";
+        document.getElementById("participantBranch").value = draft.participant.branch || "";
+      }
+      if (Array.isArray(draft.answers)) {
+        draft.answers.forEach((value, index) => {
+          if (!value) {
+            return;
+          }
+          const input = form.querySelector(`input[name="q${index + 1}"][value="${value}"]`);
+          if (input) {
+            input.checked = true;
+          }
+        });
+      }
+      updateDetailsState();
+      updateSubmitState();
+    };
+
+    const clearSavedDraft = () => {
+      localStorage.removeItem(draftKey);
+      detailsForm.reset();
+      form.reset();
+      updateDetailsState();
+      updateSubmitState();
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(form);
+      if (formData.entries().next().done) {
+        return;
+      }
+
+      let total = 0;
+      let answered = 0;
+
+      questions.forEach((_, index) => {
+        const number = index + 1;
+        const value = Number(formData.get(`q${number}`));
+        if (!value) {
+          return;
+        }
+
+        answered += 1;
+        let score = value;
+        if (reverseItems.has(number)) {
+          score = 6 - value;
+        }
+        total += score;
+      });
+
+      if (answered !== questions.length) {
+        missingWarning.style.display = "block";
+        return;
+      }
+
+      missingWarning.style.display = "none";
+
+      let interpretation = "";
+      let guidanceTitle = "";
+      let guidanceLevel = "";
+      let guidanceSolutions = [];
+      let guidanceGoal = "";
+
+      if (total >= 60 && total <= 120) {
+        interpretation = "Low impact (Healthy attention control)";
+        guidanceTitle = "Low Impact (60-120)";
+        guidanceLevel = "Balanced short-form content usage, good concentration and patience, minimal academic interference.";
+        guidanceSolutions = [
+          "Maintain structured screen time habits.",
+          "Continue practicing focused study techniques (Pomodoro method).",
+          "Use short-form content as controlled entertainment, not a coping tool.",
+          "Maintain digital boundaries (no phone during study hours)."
+        ];
+        guidanceGoal = "Prevention and maintenance.";
+      } else if (total <= 180) {
+        interpretation = "Moderate impact";
+        guidanceTitle = "Moderate Impact (121-180)";
+        guidanceLevel = "Occasional distraction during studies, reduced patience in long tasks, increased scrolling during breaks.";
+        guidanceSolutions = [
+          "Limit short-form video consumption to fixed time slots (e.g., 30 minutes daily).",
+          "Disable non-essential notifications.",
+          "Practice attention-building exercises (deep reading, meditation).",
+          "Follow no-phone study sessions of at least 45-60 minutes.",
+          "Replace passive scrolling with productive digital content."
+        ];
+        guidanceGoal = "Control and habit restructuring.";
+      } else if (total <= 240) {
+        interpretation = "High impact";
+        guidanceTitle = "High Impact (181-240)";
+        guidanceLevel = "Frequent loss of focus, reduced academic endurance, impulsive phone checking, sleep disturbance due to screen use.";
+        guidanceSolutions = [
+          "Implement digital detox periods (e.g., no short-form apps for 7 days).",
+          "Use app blockers (Forest, Stay Focused, Digital Wellbeing tools).",
+          "Establish strict screen-free zones (study desk, bedroom).",
+          "Practice cognitive training exercises (reading long-form books daily).",
+          "Seek guidance from academic counselors if academic performance declines."
+        ];
+        guidanceGoal = "Behavior modification and structured intervention.";
+      } else {
+        interpretation = "Very high impact (Possible attention difficulty tendency)";
+        guidanceTitle = "Very High Impact (241-300)";
+        guidanceLevel = "Strong urge to check short videos, significant academic impact, reduced patience and cognitive endurance, possible behavioral dependence.";
+        guidanceSolutions = [
+          "Gradual digital withdrawal plan (reduce usage week-by-week).",
+          "Replace short-form content with long-form educational content.",
+          "Introduce mindfulness training (10-15 minutes daily).",
+          "Follow structured time-block scheduling.",
+          "Consider consulting a psychologist or counselor if distress or functional impairment is present.",
+          "Improve sleep hygiene (no screen 1 hour before sleep)."
+        ];
+        guidanceGoal = "Rehabilitation and behavioral restructuring.";
+      }
+
+      if (!participant) {
+        showPage(pageDetails);
+        return;
+      }
+
+      const sectionTotals = {};
+      const sectionMax = {};
+
+      questions.forEach((question, index) => {
+        const number = index + 1;
+        const value = Number(formData.get(`q${number}`));
+        const section = question.section;
+        let score = value;
+        if (reverseItems.has(number)) {
+          score = 6 - value;
+        }
+        sectionTotals[section] = (sectionTotals[section] || 0) + score;
+        sectionMax[section] = (sectionMax[section] || 0) + 5;
+      });
+
+      resultDetails.innerHTML = "";
+      const participantText = document.createElement("p");
+      participantText.innerHTML = `<strong>Participant:</strong> ${participant.name} | ${participant.age} | ${participant.branch}`;
+
+      const scoreText = document.createElement("p");
+      scoreText.innerHTML = `<strong>Total score:</strong> ${total}`;
+
+      const interpretationText = document.createElement("p");
+      interpretationText.innerHTML = `<strong>Interpretation:</strong> ${interpretation}`;
+
+      const reverseNote = document.createElement("p");
+      reverseNote.textContent = "Reverse scoring applied to items: 16, 20, 26, 33, 41, 45, 48.";
+
+      resultDetails.appendChild(participantText);
+      resultDetails.appendChild(scoreText);
+      resultDetails.appendChild(interpretationText);
+      resultDetails.appendChild(reverseNote);
+      showPage(pageResult);
+
+      lastResult = {
+        participant,
+        total,
+        interpretation,
+        answers: questions.map((_, index) => Number(formData.get(`q${index + 1}`))),
+        sectionTotals,
+        sectionMax
+      };
+
+      resultDashboard.innerHTML = "";
+      const scoreCard = document.createElement("div");
+      scoreCard.className = "card";
+      scoreCard.innerHTML = `
+        <h3>Total Score</h3>
+        <p><strong>${total}</strong> out of 300</p>
+        <div class="meter"><div class="meter-fill" style="width: ${Math.round((total / 300) * 100)}%;"></div></div>
+      `;
+
+      const impactCard = document.createElement("div");
+      impactCard.className = "card";
+      impactCard.innerHTML = `
+        <h3>Impact Level</h3>
+        <p>${interpretation}</p>
+        <p>Higher scores suggest stronger effects of short-form content habits on attention and patience.</p>
+      `;
+
+      const sectionCard = document.createElement("div");
+      sectionCard.className = "card";
+      sectionCard.innerHTML = "<h3>Section Scores</h3>";
+      Object.keys(sectionTotals).forEach((section) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "section-score";
+        const percent = Math.round((sectionTotals[section] / sectionMax[section]) * 100);
+        wrapper.innerHTML = `
+          <span>${section}</span>
+          <p>${sectionTotals[section]} / ${sectionMax[section]} (${percent}%)</p>
+          <div class="meter"><div class="meter-fill" style="width: ${percent}%;"></div></div>
+        `;
+        sectionCard.appendChild(wrapper);
+      });
+
+      resultDashboard.appendChild(scoreCard);
+      resultDashboard.appendChild(impactCard);
+      resultDashboard.appendChild(sectionCard);
+
+      resultGuidance.innerHTML = "";
+      const guidanceHeader = document.createElement("h3");
+      guidanceHeader.textContent = guidanceTitle;
+
+      const guidanceLevelText = document.createElement("p");
+      guidanceLevelText.innerHTML = `<strong>Problem level:</strong> ${guidanceLevel}`;
+
+      const guidanceList = document.createElement("ul");
+      guidanceSolutions.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        guidanceList.appendChild(li);
+      });
+
+      const guidanceGoalText = document.createElement("p");
+      guidanceGoalText.innerHTML = `<strong>Goal:</strong> ${guidanceGoal}`;
+
+      resultGuidance.appendChild(guidanceHeader);
+      resultGuidance.appendChild(guidanceLevelText);
+      resultGuidance.appendChild(guidanceList);
+      resultGuidance.appendChild(guidanceGoalText);
+
+      downloadPdf.disabled = false;
+
+    });
+
+    downloadPdf.addEventListener("click", () => {
+      if (!lastResult) {
+        return;
+      }
+      window.print();
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      restoreDraft();
+      showPage(pageLanding);
+      startYes.addEventListener("click", () => {
+        showPage(pageDetails);
+      });
+
+      startNo.addEventListener("click", () => {
+        noMessage.style.display = "block";
+      });
+
+      retakeTest.addEventListener("click", () => {
+        showPage(pageQuestions);
+      });
+
+      clearDraft.addEventListener("click", () => {
+        clearSavedDraft();
+      });
+    });
+
+    window.addEventListener("beforeunload", saveDraft);
+    detailsForm.addEventListener("input", saveDraft);
+    questionContainer.addEventListener("change", saveDraft);
+  </script>
+</body>
+</html>
